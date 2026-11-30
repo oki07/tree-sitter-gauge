@@ -1,0 +1,18 @@
+{
+  "grammars": [
+    {
+      "name": "gauge",
+      "camelcase": "Gauge",
+      "scope": "source.gauge",
+      "path": ".",
+      "file-types": ["spec", "cpt"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "Gauge specification and concept files",
+    "links": {
+      "repository": "https://github.com/oki07/tree-sitter-gauge"
+    }
+  }
+}

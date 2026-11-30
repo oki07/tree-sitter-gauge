@@ -1,0 +1,46 @@
+[
+  {
+    "type": "source_file",
+    "named": true,
+    "root": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "scenario_heading",
+          "named": true
+        },
+        {
+          "type": "spec_heading",
+          "named": true
+        },
+        {
+          "type": "step",
+          "named": true
+        },
+        {
+          "type": "text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "scenario_heading",
+    "named": true
+  },
+  {
+    "type": "spec_heading",
+    "named": true
+  },
+  {
+    "type": "step",
+    "named": true
+  },
+  {
+    "type": "text",
+    "named": true
+  }
+]

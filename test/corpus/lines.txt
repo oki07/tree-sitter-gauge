@@ -1,0 +1,40 @@
+================================================================================
+Headings, steps and text
+================================================================================
+
+# Specification Heading
+
+Some text about the specification.
+
+## Scenario heading
+
+* Vowels in English language are "aeiou".
+* The word "gauge" has "3" vowels.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (spec_heading)
+  (text)
+  (scenario_heading)
+  (step)
+  (step))
+
+================================================================================
+Bare markers and indented lines
+================================================================================
+
+#
+##
+*
+   * indented
+text with # and * inside
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (spec_heading)
+  (scenario_heading)
+  (step)
+  (text)
+  (text))
