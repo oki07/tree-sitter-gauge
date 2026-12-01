@@ -257,10 +257,6 @@
           "named": true
         },
         {
-          "type": "external_table",
-          "named": true
-        },
-        {
           "type": "ignored_heading",
           "named": true
         },

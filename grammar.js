@@ -26,7 +26,8 @@ const lines = (items, next) => next
   : repeat1(items);
 
 // The specification and each scenario keep their first table that belongs
-// to no step as their data table: `d` says whether it has been seen.
+// to no step, or their first `table:` line, as their data table: `d` says
+// whether it has been seen. A later `table:` line is a comment to Gauge.
 function dataTableRules() {
   const rules = {};
   for (const d of [0, 1]) {
@@ -35,7 +36,7 @@ function dataTableRules() {
         $._item,
         $.step,
         d && alias($._ignored_table, $.ignored_table),
-        d && $.external_table,
+        d && alias($.external_table, $.comment),
       ),
       any(
         !d && seq(choice($.data_table, $.external_table), optional($._specification_1)),
@@ -47,7 +48,7 @@ function dataTableRules() {
         $._item,
         $.step,
         d && alias($._ignored_table, $.ignored_table),
-        d && $.external_table,
+        d && alias($.external_table, $.comment),
       ),
       !d && seq(choice($.data_table, $.external_table), optional($._scenario_1)),
     );
@@ -85,13 +86,14 @@ module.exports = grammar({
     source_file: $ => optional($._preamble),
 
     // Before the specification heading, Gauge ignores steps, scenario
-    // headings and table headers, and gives no step a table.
+    // headings and table headers, gives no step a table, and reads a
+    // `table:` line as a comment.
     _preamble: $ => lines(
       choice(
         $.comment,
         $.blank_line,
         $._tags,
-        $.external_table,
+        alias($.external_table, $.comment),
         alias($.table_row, $.comment),
         alias($._bare_step, $.ignored_step),
         alias($._preamble_table, $.ignored_table),
@@ -118,7 +120,7 @@ module.exports = grammar({
         $.comment,
         $.blank_line,
         $._tags,
-        $.external_table,
+        alias($.external_table, $.comment),
         alias($.table_row, $.comment),
         alias($._bare_step, $.step),
         alias($._preamble_table, $.ignored_table),

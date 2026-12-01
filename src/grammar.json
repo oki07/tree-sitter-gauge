@@ -38,8 +38,13 @@
                     "name": "_tags"
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "external_table"
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "external_table"
+                    },
+                    "named": true,
+                    "value": "comment"
                   },
                   {
                     "type": "ALIAS",
@@ -389,8 +394,13 @@
                     "value": "ignored_table"
                   },
                   {
-                    "type": "SYMBOL",
-                    "name": "external_table"
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "external_table"
+                    },
+                    "named": true,
+                    "value": "comment"
                   }
                 ]
               }
@@ -472,8 +482,13 @@
             "value": "ignored_table"
           },
           {
-            "type": "SYMBOL",
-            "name": "external_table"
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "external_table"
+            },
+            "named": true,
+            "value": "comment"
           }
         ]
       }
@@ -569,8 +584,13 @@
                   "name": "_tags"
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "external_table"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "external_table"
+                  },
+                  "named": true,
+                  "value": "comment"
                 },
                 {
                   "type": "ALIAS",

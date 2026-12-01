@@ -64,7 +64,7 @@ tags: d
       (ignored_tags))))
 
 ================================================================================
-External data table
+External data tables: Gauge reads a second one as a comment
 ================================================================================
 # Spec
 table: data.csv
@@ -77,4 +77,4 @@ Table : other.csv
     (spec_heading
       (heading_text))
     (external_table)
-    (external_table)))
+    (comment)))
