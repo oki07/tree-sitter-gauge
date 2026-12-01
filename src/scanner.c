@@ -20,10 +20,11 @@
  * another, which Gauge adds to it, TAGS_CONTINUATION.
  *
  * This scanner keeps that state and gives every line a token that names its
- * class. The token covers the line's indentation and its marker (`*`, `#`,
- * `##`); the rest of the line is read by the grammar, and the line ends with
- * a NEWLINE token. A heading made by an underline gets its UNDERLINE token
- * after its text line; a multi-line parameter is one DOCSTRING token.
+ * class. The token covers the line's indentation and a step's `*`; the
+ * rest of the line, a heading's `#` or `##` included, is read by the
+ * grammar, and the line ends with a NEWLINE token. A heading made by an
+ * underline gets its UNDERLINE token after its text line; a multi-line
+ * parameter is one DOCSTRING token.
  *
  * Only `\n` ends a line. Indentation and trailing space are what Go's
  * strings.TrimSpace removes. No C library function is called: grammars run
@@ -118,7 +119,7 @@ enum { IN_DEFAULT = 1, IN_QUOTES = 2, IN_ESCAPE = 4, IN_DYNAMIC = 8, IN_SPECIAL 
 /*
  * Reads the line from the current position to its '\n' (not consumed).
  * When `mark` is set, the token end is placed after the indentation and,
- * for a line starting with `*`, `#` or `##`, after that marker.
+ * for a line starting with `*`, after that marker.
  */
 static void read_line(TSLexer *lexer, Line *line, bool mark) {
   *line = (Line){0};
@@ -138,8 +139,7 @@ static void read_line(TSLexer *lexer, Line *line, bool mark) {
   while (!at_line_end(lexer)) {
     int32_t c = lexer->lookahead;
     lexer->advance(lexer, false);
-    if (mark && seen == 0 && (c == '*' || c == '#')) lexer->mark_end(lexer);
-    if (mark && seen == 1 && line->first[0] == '#' && c == '#') lexer->mark_end(lexer);
+    if (mark && seen == 0 && c == '*') lexer->mark_end(lexer);
     if (seen < 6) line->first[seen] = c;
     seen++;
 

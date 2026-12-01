@@ -151,15 +151,22 @@ module.exports = grammar({
     // A blank line right after a step, which Gauge skips.
     _step_blank: $ => seq($._step_blank_start, $._newline),
 
+    // The `#` or `##` of a heading is a node of its own, apart from the
+    // indentation before it, so an editor's outline can show a heading as it
+    // is written: its marker, then its text.
     spec_heading: $ => choice(
-      seq($._spec_heading_start, optional($.heading_text), $._newline),
+      seq($._spec_heading_start, $._spec_marker, optional($.heading_text), $._newline),
       seq($._spec_underlined_start, optional($.heading_text), $._newline, $.underline),
     ),
 
     scenario_heading: $ => choice(
-      seq($._scenario_heading_start, optional($.heading_text), $._newline),
+      seq($._scenario_heading_start, $._scenario_marker, optional($.heading_text), $._newline),
       seq($._scenario_underlined_start, optional($.heading_text), $._newline, $.underline),
     ),
+
+    _spec_marker: $ => alias('#', $.heading_marker),
+
+    _scenario_marker: $ => alias('##', $.heading_marker),
 
     heading_text: $ => $._text,
 

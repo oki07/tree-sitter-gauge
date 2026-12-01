@@ -778,6 +778,10 @@
               "name": "_spec_heading_start"
             },
             {
+              "type": "SYMBOL",
+              "name": "_spec_marker"
+            },
+            {
               "type": "CHOICE",
               "members": [
                 {
@@ -837,6 +841,10 @@
               "name": "_scenario_heading_start"
             },
             {
+              "type": "SYMBOL",
+              "name": "_scenario_marker"
+            },
+            {
               "type": "CHOICE",
               "members": [
                 {
@@ -884,6 +892,24 @@
           ]
         }
       ]
+    },
+    "_spec_marker": {
+      "type": "ALIAS",
+      "content": {
+        "type": "STRING",
+        "value": "#"
+      },
+      "named": true,
+      "value": "heading_marker"
+    },
+    "_scenario_marker": {
+      "type": "ALIAS",
+      "content": {
+        "type": "STRING",
+        "value": "##"
+      },
+      "named": true,
+      "value": "heading_marker"
     },
     "heading_text": {
       "type": "PATTERN",
@@ -1593,6 +1619,10 @@
               "name": "_spec_heading_start"
             },
             {
+              "type": "SYMBOL",
+              "name": "_spec_marker"
+            },
+            {
               "type": "REPEAT",
               "content": {
                 "type": "SYMBOL",
@@ -1764,6 +1794,10 @@
               "name": "_scenario_heading_start"
             },
             {
+              "type": "SYMBOL",
+              "name": "_scenario_marker"
+            },
+            {
               "type": "CHOICE",
               "members": [
                 {
@@ -1821,6 +1855,10 @@
             {
               "type": "SYMBOL",
               "name": "_spec_heading_start"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_spec_marker"
             },
             {
               "type": "CHOICE",

@@ -17,6 +17,7 @@ A step with a table and a data table
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (data_table
       (table_header
@@ -28,6 +29,7 @@ A step with a table and a data table
     (blank_line)
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -58,6 +60,7 @@ A second data table is read as comments
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (data_table
       (table_header
@@ -86,9 +89,11 @@ ___
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -116,9 +121,11 @@ tags: t
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -147,4 +154,5 @@ A table header before the specification
       (table_cell)))
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))))

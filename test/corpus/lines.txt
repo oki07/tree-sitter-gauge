@@ -15,12 +15,14 @@ Some text about the specification.
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (blank_line)
     (comment)
     (blank_line)
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (blank_line)
       (step
@@ -48,9 +50,11 @@ Indented markers
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -69,6 +73,7 @@ A line with * and # and | after other text.
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (comment)
     (comment)
@@ -113,9 +118,11 @@ An underline under a step is a comment
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -137,9 +144,11 @@ Blank lines after a step are skipped
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -161,9 +170,11 @@ Parameters
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -195,9 +206,11 @@ Multi-line parameter
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -221,9 +234,11 @@ ___
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
@@ -245,6 +260,7 @@ No newline at the end
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -269,9 +285,11 @@ A step commented out with // is a comment; the table under it is a data table
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (comment)
       (step
@@ -303,6 +321,7 @@ A parameter's quotes and angle brackets are nodes of their own
 0:0  - 5:0    source_file
 0:0  - 5:0      specification
 0:0  - 1:0        spec_heading
+0:0  - 0:1          heading_marker `#`
 0:1  - 0:6          heading_text ` Spec`
 1:0  - 2:0        step
 1:0  - 1:1          step_marker `*`
@@ -352,3 +371,26 @@ A parameter's quotes and angle brackets are nodes of their own
 4:1  - 4:2          step_text ` `
 4:2  - 4:3          dynamic_parameter
 4:2  - 4:3            "<"
+
+================================================================================
+A heading's marker is a node, without the indentation before it
+:cst
+================================================================================
+   # Spec
+  ##Scenario
+* Step
+
+--------------------------------------------------------------------------------
+
+0:0  - 3:0    source_file
+0:0  - 3:0      specification
+0:0  - 1:0        spec_heading
+0:3  - 0:4          heading_marker `#`
+0:4  - 0:9          heading_text ` Spec`
+1:0  - 3:0        scenario
+1:0  - 2:0          scenario_heading
+1:2  - 1:4            heading_marker `##`
+1:4  - 1:12           heading_text `Scenario`
+2:0  - 3:0          step
+2:0  - 2:1            step_marker `*`
+2:1  - 2:6            step_text ` Step`

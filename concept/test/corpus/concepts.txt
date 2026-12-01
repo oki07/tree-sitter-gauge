@@ -21,6 +21,7 @@ A comment between two steps.
   (blank_line)
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text)
       (dynamic_parameter)
       (heading_text)
@@ -39,6 +40,7 @@ A comment between two steps.
       (static_parameter)))
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -69,6 +71,7 @@ A concept with an underlined heading and <parameter>
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text)
       (dynamic_parameter)
       (heading_text)
@@ -103,9 +106,11 @@ Underlined
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (comment)
-    (ignored_heading)
+    (ignored_heading
+      (heading_marker))
     (ignored_heading
       (underline))
     (step
@@ -113,6 +118,7 @@ Underlined
       (step_text)))
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -131,12 +137,14 @@ A comment.
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
       (step_text)))
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (comment)))
 
@@ -163,6 +171,7 @@ A comment.
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -175,11 +184,13 @@ A comment.
     (step
       (step_marker)
       (step_text)
-      (ignored_heading)
+      (ignored_heading
+        (heading_marker))
       (table
         (table_header
           (table_cell))
-        (ignored_heading)
+        (ignored_heading
+          (heading_marker))
         (table_header
           (table_cell))))
     (step
@@ -210,8 +221,10 @@ ___
   (comment)
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
-    (ignored_heading)
+    (ignored_heading
+      (heading_marker))
     (step
       (step_marker)
       (step_text))
@@ -244,9 +257,11 @@ Steps and tables before the first heading are ignored
       (table_cell))
     (ignored_table_row
       (table_cell)))
-  (ignored_heading)
+  (ignored_heading
+    (heading_marker))
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (ignored_table
       (ignored_table_header
@@ -271,6 +286,7 @@ Rows after a heading, under the table above it, belong to no table
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -282,6 +298,7 @@ Rows after a heading, under the table above it, belong to no table
           (table_cell)))))
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (ignored_table_row
       (table_cell))
@@ -304,6 +321,7 @@ Some text
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (step
       (step_marker)
@@ -330,6 +348,7 @@ A step commented out with // is a comment; the table under it belongs to no step
 (source_file
   (concept
     (concept_heading
+      (heading_marker)
       (heading_text))
     (comment)
     (step
@@ -357,6 +376,7 @@ A heading's parameters have their quotes and angle brackets as nodes
 0:0  - 2:0    source_file
 0:0  - 2:0      concept
 0:0  - 1:0        concept_heading
+0:0  - 0:1          heading_marker `#`
 0:1  - 0:6          heading_text ` Pay `
 0:6  - 0:14         dynamic_parameter
 0:6  - 0:7            "<"
@@ -374,3 +394,24 @@ A heading's parameters have their quotes and angle brackets as nodes
 1:6  - 1:14         dynamic_parameter
 1:6  - 1:7            "<"
 1:13 - 1:14           ">"
+
+================================================================================
+A concept heading's marker is a node, without the indentation before it
+:cst
+================================================================================
+  #Pay <amount>
+* Pay
+
+--------------------------------------------------------------------------------
+
+0:0  - 2:0    source_file
+0:0  - 2:0      concept
+0:0  - 1:0        concept_heading
+0:2  - 0:3          heading_marker `#`
+0:3  - 0:7          heading_text `Pay `
+0:7  - 0:15         dynamic_parameter
+0:7  - 0:8            "<"
+0:14 - 0:15           ">"
+1:0  - 2:0        step
+1:0  - 1:1          step_marker `*`
+1:1  - 1:5          step_text ` Pay`

@@ -83,8 +83,12 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "heading_marker",
+          "named": true
+        },
         {
           "type": "heading_text",
           "named": true
@@ -231,8 +235,12 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "heading_marker",
+          "named": true
+        },
         {
           "type": "heading_text",
           "named": true
@@ -298,8 +306,12 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
+        {
+          "type": "heading_marker",
+          "named": true
+        },
         {
           "type": "heading_text",
           "named": true
@@ -570,6 +582,10 @@
   },
   {
     "type": "docstring",
+    "named": true
+  },
+  {
+    "type": "heading_marker",
     "named": true
   },
   {

@@ -12,10 +12,12 @@ Tags :c
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (tags)
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (tags)
       (step
@@ -34,6 +36,7 @@ b
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (tags)))
 
@@ -54,10 +57,12 @@ tags: d
   (tags)
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (ignored_tags)
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (tags)
       (blank_line)
@@ -75,6 +80,7 @@ Table : other.csv
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (external_table)
     (comment)))

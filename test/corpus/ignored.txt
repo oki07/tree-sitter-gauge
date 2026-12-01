@@ -14,9 +14,11 @@ A comment
     (step_marker)
     (step_text))
   (ignored_heading
+    (heading_marker)
     (heading_text))
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))))
 
 ================================================================================
@@ -33,14 +35,17 @@ A second specification heading
 (source_file
   (specification
     (spec_heading
+      (heading_marker)
       (heading_text))
     (scenario
       (scenario_heading
+        (heading_marker)
         (heading_text))
       (step
         (step_marker)
         (step_text)
         (ignored_heading
+          (heading_marker)
           (heading_text)))
       (step
         (step_marker)

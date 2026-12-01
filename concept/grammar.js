@@ -58,7 +58,7 @@ module.exports = grammar(spec, {
 
     // Gauge reads the heading as a step: its text with its parameters.
     concept_heading: $ => choice(
-      seq($._spec_heading_start, repeat($._heading_part), $._newline),
+      seq($._spec_heading_start, $._spec_marker, repeat($._heading_part), $._newline),
       seq($._spec_underlined_start, repeat($._heading_part), $._newline, $.underline),
     ),
 
@@ -93,12 +93,12 @@ module.exports = grammar(spec, {
     _transparent: $ => alias($._scenario_heading_line, $.ignored_heading),
 
     _scenario_heading_line: $ => choice(
-      seq($._scenario_heading_start, optional($._text), $._newline),
+      seq($._scenario_heading_start, $._scenario_marker, optional($._text), $._newline),
       seq($._scenario_underlined_start, optional($._text), $._newline, $.underline),
     ),
 
     _skipped_concept_heading: $ => choice(
-      seq($._spec_heading_start, optional($._text), $._newline),
+      seq($._spec_heading_start, $._spec_marker, optional($._text), $._newline),
       seq($._spec_underlined_start, optional($._text), $._newline, $.underline),
     ),
 

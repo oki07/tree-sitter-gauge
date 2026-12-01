@@ -45,6 +45,11 @@ A step's parameters are `static_parameter` (`"text"`) and
 to the end of the line. Their delimiters are anonymous nodes (`"`, `<`,
 `>`), so a brackets query can pair them; the text between them is no node.
 
+A heading's `#` or `##` is a `heading_marker` node, apart from the
+indentation before it, and its text a `heading_text` node, so an outline can
+show the heading as it is written. A heading made by an underline has no
+marker; its underline is an `underline` node.
+
 ### Concepts
 
 Gauge's concept parser groups the same lines into concepts:
