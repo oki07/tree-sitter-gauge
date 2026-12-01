@@ -1,15 +1,15 @@
 A comment before the specification heading.
-^ comment
+^ comment.gauge
 
 # Every token kind a specification can hold
 ^ title.specification
   ^ title.specification
 
 A comment line with * after other text, # after other text and | after other text.
-^ comment
-                    ^ comment
-                                        ^ comment
-                                                               ^ comment
+^ comment.gauge
+                    ^ comment.gauge
+                                        ^ comment.gauge
+                                                               ^ comment.gauge
 Tags: syntax, highlighting
 ^ attribute.tags
       ^ attribute.tags
@@ -19,7 +19,7 @@ table: data.csv
 * A context step with "a static parameter" and <name>, a column of the data table
 ^ punctuation.list_marker.step
   ^ text.step
-  ^ !comment
+  ^ !comment.gauge
                       ^ string.parameter
                                                ^ constant.parameter
                                                     ^ constant.parameter
@@ -49,7 +49,7 @@ tags :scenario-tag,  another tag
             ^ constant.parameter
                    ^ punctuation.table_border
 A comment line between two steps.
-^ comment
+^ comment.gauge
 * A step that ends the scenario
 
   ^ text.step
@@ -68,7 +68,7 @@ A scenario with an underlined heading
 ___
 ^ title.teardown
 A comment inside the teardown.
-^ comment
+^ comment.gauge
 * A teardown step with "a static parameter"
 ^ punctuation.list_marker.step
                        ^ string.parameter

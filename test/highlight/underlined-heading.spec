@@ -3,7 +3,7 @@ A specification heading made of an underline
 ^ title.specification
 
 A comment under the heading.
-^ comment
+^ comment.gauge
 
 Scenario heading made of hashes
 -------------------------------

@@ -68,7 +68,8 @@ nodes.
 `queries/highlights.scm` and `concept/queries/highlights.scm` give each
 kind of token its own capture. The first part of a capture is the colour it
 takes (`title`, `comment`, `string`, `constant`, `attribute`,
-`punctuation`), the rest names the token:
+`punctuation`), the rest names the token, or for a comment names Gauge,
+so that a theme can colour each one without touching other languages:
 
 | Capture | Token |
 | --- | --- |
@@ -77,7 +78,7 @@ takes (`title`, `comment`, `string`, `constant`, `attribute`,
 | `title.scenario` | scenario heading |
 | `title` | a heading Gauge ignores |
 | `title.teardown` | `___` |
-| `comment` | comment line, and a table Gauge drops from a concept file |
+| `comment.gauge` | comment line, and a table Gauge reads as comments or drops |
 | `punctuation.list_marker.step` | the `*` of a step |
 | `text.step` | step text |
 | `string.parameter` | `"static"` parameter, and a `"""` parameter |

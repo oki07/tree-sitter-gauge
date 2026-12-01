@@ -1,8 +1,8 @@
 A comment before the first concept, with * after other text, # and | too.
-^ comment
-                                         ^ comment
-                                                             ^ comment
-                                                                   ^ comment
+^ comment.gauge
+                                         ^ comment.gauge
+                                                             ^ comment.gauge
+                                                                   ^ comment.gauge
 
 # Order <item> and pay <amount>
 ^ title.concept
@@ -24,7 +24,7 @@ A comment before the first concept, with * after other text, # and | too.
                                     ^ string.parameter
                                          ^ string.parameter
 A comment line between two steps of a concept.
-^ comment
+^ comment.gauge
 * Check the receipt says "paid \"in full\" 🚀 → done"
 
   ^ text.step
