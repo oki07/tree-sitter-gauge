@@ -40,6 +40,11 @@ a scenario before the specification heading, tags after the first of the
 specification or a scenario, and a table where a data table is already
 defined. A `table:` line is an `external_table`.
 
+A step's parameters are `static_parameter` (`"text"`) and
+`dynamic_parameter` (`<name>`) nodes, which run to the closing delimiter or
+to the end of the line. Their delimiters are anonymous nodes (`"`, `<`,
+`>`), so a brackets query can pair them; the text between them is no node.
+
 ### Concepts
 
 Gauge's concept parser groups the same lines into concepts:

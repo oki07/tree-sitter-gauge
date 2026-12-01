@@ -76,6 +76,11 @@
     }
   },
   {
+    "type": "dynamic_parameter",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "heading_text",
     "named": true,
     "fields": {}
@@ -232,6 +237,11 @@
     }
   },
   {
+    "type": "static_parameter",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "step",
     "named": true,
     "fields": {},
@@ -345,15 +355,19 @@
     }
   },
   {
+    "type": "\"",
+    "named": false
+  },
+  {
+    "type": "<",
+    "named": false
+  },
+  {
+    "type": ">",
+    "named": false
+  },
+  {
     "type": "docstring",
-    "named": true
-  },
-  {
-    "type": "dynamic_parameter",
-    "named": true
-  },
-  {
-    "type": "static_parameter",
     "named": true
   },
   {

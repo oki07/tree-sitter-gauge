@@ -181,9 +181,21 @@ module.exports = grammar({
 
     step_text: _ => /([^"<\\\n]|\\[^\n]?)+/,
 
-    static_parameter: _ => /"([^"\\\n]|\\[^\n]?)*"?/,
+    // A parameter runs to its closing delimiter or to the end of the line.
+    // Its delimiters are nodes of their own, so an editor can pair them; the
+    // text between them is not. The text and the closing `>` win over a
+    // step's text, which can follow an unclosed parameter.
+    static_parameter: $ => prec.right(seq('"', optional($._static_parameter_text), optional('"'))),
 
-    dynamic_parameter: _ => /<([^>\\\n]|\\[^\n]?)*>?/,
+    _static_parameter_text: _ => token(prec(1, /([^"\\\n]|\\[^\n]?)+/)),
+
+    dynamic_parameter: $ => prec.right(seq(
+      '<',
+      optional($._dynamic_parameter_text),
+      optional(alias(token(prec(1, '>')), '>')),
+    )),
+
+    _dynamic_parameter_text: _ => token(prec(1, /([^>\\\n]|\\[^\n]?)+/)),
 
     // A tags line, and the lines right under it, which Gauge adds to it.
     tags: $ => prec.right(seq(
