@@ -1,12 +1,23 @@
 # tree-sitter-gauge
 
-A [tree-sitter](https://tree-sitter.github.io/) grammar for
-[Gauge](https://gauge.org/) specification (`.spec`) and concept (`.cpt`)
-files.
+[tree-sitter](https://tree-sitter.github.io/) grammars for
+[Gauge](https://gauge.org/) files:
 
-The generated parser in `src/` is committed: editors such as Zed build the
-grammar from `src/parser.c` and `src/scanner.c` at a pinned revision and do
-not run the generator.
+- `gauge`, in this directory: specifications (`.spec`);
+- `gauge_concept`, in `concept/`: concepts (`.cpt`).
+
+Gauge reads both kinds of file with the same lexer and groups the lines
+differently, so the concept grammar extends the specification grammar
+(`concept/grammar.js` requires `grammar.js`) and both use the same external
+scanner: `concept/src/scanner.c` is a symbolic link to `src/scanner.c`,
+which holds the entry points of both. It is a link rather than an
+`#include` because Zed rebuilds a grammar only when its `src/parser.c` or
+`src/scanner.c` is newer than the build, and a link carries the time of the
+file it points to.
+
+The generated parsers in `src/` and `concept/src/` are committed: editors
+such as Zed build a grammar from its `src/parser.c` and `src/scanner.c` at a
+pinned revision and do not run the generator.
 
 ## What it reads
 
@@ -29,23 +40,43 @@ a scenario before the specification heading, tags after the first of the
 specification or a scenario, and a table where a data table is already
 defined. A `table:` line is an `external_table`.
 
+### Concepts
+
+Gauge's concept parser groups the same lines into concepts:
+
+- `concept`: from a `concept_heading` (a `#` heading, or a line underlined
+  with `=`) to the next one after a step. A heading before the concept's
+  first step is skipped (`ignored_heading`), and the steps after it are the
+  open concept's;
+- `step`, with its `table` when one belongs to it: a table belongs to the
+  step right above it, across blank lines and scenario headings.
+
+Tags, `table:` and `___` lines are comments, and a scenario heading is an
+`ignored_heading`. A step before the first concept heading is an
+`ignored_step`, and a table that belongs to no step is an `ignored_table`
+(a row of one is an `ignored_table_row`). Gauge reads a concept heading as
+a step, so its parameters are `static_parameter` and `dynamic_parameter`
+nodes.
+
 ## Highlighting
 
-`queries/highlights.scm` gives each kind of token its own capture. The first
-part of a capture is the colour it takes (`title`, `comment`, `string`,
-`constant`, `attribute`, `punctuation`), the rest names the token:
+`queries/highlights.scm` and `concept/queries/highlights.scm` give each
+kind of token its own capture. The first part of a capture is the colour it
+takes (`title`, `comment`, `string`, `constant`, `attribute`,
+`punctuation`), the rest names the token:
 
 | Capture | Token |
 | --- | --- |
 | `title.specification` | specification heading |
+| `title.concept` | concept heading |
 | `title.scenario` | scenario heading |
 | `title` | a heading Gauge ignores |
 | `title.teardown` | `___` |
-| `comment` | comment line |
+| `comment` | comment line, and a table Gauge drops from a concept file |
 | `punctuation.list_marker.step` | the `*` of a step |
 | `text.step` | step text |
 | `string.parameter` | `"static"` parameter, and a `"""` parameter |
-| `constant.parameter` | `<dynamic>` parameter, also in a table cell |
+| `constant.parameter` | `<dynamic>` parameter, also in a table cell and a concept heading |
 | `attribute.tags` | tags line |
 | `attribute.external_table` | `table:` line |
 | `constant.table_header` | table header cell |
@@ -57,10 +88,15 @@ part of a capture is the colour it takes (`title`, `comment`, `string`,
 Requires the tree-sitter CLI.
 
 ```sh
-tree-sitter generate   # after every change to grammar.js; commit src/ with it
-tree-sitter test       # test/corpus (trees) and test/highlight (captures)
+# after every change to grammar.js or concept/grammar.js; commit src/ with it
+tree-sitter generate && (cd concept && tree-sitter generate)
+tree-sitter test                  # test/corpus, and test/highlight for both grammars
+(cd concept && tree-sitter test)  # concept/test/corpus
 ```
 
-A highlight test marks a capture with a comment line under the line it is
+`test/highlight` holds the highlight tests of both grammars: `tree-sitter
+test` picks the grammar by the file type, as `tree-sitter.json` says. A
+highlight test marks a capture with a comment line under the line it is
 about. A comment line ends a table for Gauge, so the rows of a table that
-are not its last are checked in `test/highlight/table-rows.spec`.
+are not its last are checked in `test/highlight/table-rows.spec` and
+`table-rows.cpt`.

@@ -6,10 +6,19 @@
       "scope": "source.gauge",
       "path": ".",
       "file-types": [
-        "spec",
-        "cpt"
+        "spec"
       ],
       "highlights": "queries/highlights.scm"
+    },
+    {
+      "name": "gauge_concept",
+      "camelcase": "GaugeConcept",
+      "scope": "source.gauge_concept",
+      "path": "concept",
+      "file-types": [
+        "cpt"
+      ],
+      "highlights": "concept/queries/highlights.scm"
     }
   ],
   "metadata": {

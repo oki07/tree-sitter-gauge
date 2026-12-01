@@ -405,13 +405,11 @@ static bool scan(Scanner *s, TSLexer *lexer, const bool *valid) {
   return true;
 }
 
-void *tree_sitter_gauge_external_scanner_create(void) {
-  return ts_calloc(1, sizeof(Scanner));
-}
+static void *create(void) { return ts_calloc(1, sizeof(Scanner)); }
 
-void tree_sitter_gauge_external_scanner_destroy(void *payload) { ts_free(payload); }
+static void destroy(void *payload) { ts_free(payload); }
 
-unsigned tree_sitter_gauge_external_scanner_serialize(void *payload, char *buffer) {
+static unsigned serialize(void *payload, char *buffer) {
   Scanner *s = payload;
   buffer[0] = (char)((s->comment_scope << 0) | (s->table_scope << 1) | (s->tags_scope << 2) |
                      (s->after_step << 3) | (s->mid_line << 4) | (s->docstring_next << 5));
@@ -422,7 +420,7 @@ unsigned tree_sitter_gauge_external_scanner_serialize(void *payload, char *buffe
   return 4;
 }
 
-void tree_sitter_gauge_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
+static void deserialize(void *payload, const char *buffer, unsigned length) {
   Scanner *s = payload;
   *s = (Scanner){0};
   if (length < 4) return;
@@ -442,6 +440,28 @@ void tree_sitter_gauge_external_scanner_deserialize(void *payload, const char *b
   s->after_tags = scope & 16;
 }
 
-bool tree_sitter_gauge_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-  return scan(payload, lexer, valid_symbols);
-}
+/*
+ * The entry points of both grammars, which read lines alike (Gauge's
+ * concept parser uses the specification lexer) and share the externals in
+ * the same order. concept/src/scanner.c is a link to this file, so that
+ * each grammar's own src/scanner.c is this file and changes with it: Zed
+ * rebuilds a grammar only when its src/parser.c or src/scanner.c is newer
+ * than the build, which an #include'd file would not make it.
+ */
+#define ENTRY_POINTS(name)                                                                     \
+  void *tree_sitter_##name##_external_scanner_create(void) { return create(); }               \
+  void tree_sitter_##name##_external_scanner_destroy(void *payload) { destroy(payload); }     \
+  unsigned tree_sitter_##name##_external_scanner_serialize(void *payload, char *buffer) {    \
+    return serialize(payload, buffer);                                                         \
+  }                                                                                            \
+  void tree_sitter_##name##_external_scanner_deserialize(void *payload, const char *buffer,  \
+                                                         unsigned length) {                    \
+    deserialize(payload, buffer, length);                                                      \
+  }                                                                                            \
+  bool tree_sitter_##name##_external_scanner_scan(void *payload, TSLexer *lexer,             \
+                                                  const bool *valid_symbols) {                 \
+    return scan(payload, lexer, valid_symbols);                                                \
+  }
+
+ENTRY_POINTS(gauge)
+ENTRY_POINTS(gauge_concept)

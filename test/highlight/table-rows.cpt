@@ -1,0 +1,29 @@
+# The header and separator rows of the inline tables in all-tokens.cpt
+
+Each table here ends at the row a check is about, because a comment line
+(which every check line is) between two rows ends a table for Gauge.
+
+* Fill the basket with
+   |name   |count  |
+   ^ punctuation.table_border
+    ^ constant.table_header
+            ^ constant.table_header
+                   ^ punctuation.table_border
+* Fill the basket with
+   |name   |count  |
+   |-------|-------|
+   ^ punctuation.table_border
+    ^ punctuation.table_border
+           ^ punctuation.table_border
+* Use <parameter> in a step
+     |header one |header two |
+     ^ punctuation.table_border
+      ^ constant.table_header
+                  ^ constant.table_header
+                             ^ punctuation.table_border
+* Use <parameter> in a step
+     |header one |header two |
+     |-----------|-----------|
+     ^ punctuation.table_border
+      ^ punctuation.table_border
+                 ^ punctuation.table_border

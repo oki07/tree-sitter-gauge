@@ -1,0 +1,61 @@
+A comment before the first concept, with * after other text, # and | too.
+^ comment
+                                         ^ comment
+                                                             ^ comment
+                                                                   ^ comment
+
+# Order <item> and pay <amount>
+^ title.concept
+  ^ title.concept
+        ^ constant.parameter
+           ^ constant.parameter
+             ^ constant.parameter
+              ^ title.concept
+                       ^ constant.parameter
+                              ^ constant.parameter
+* Add <item> to the basket
+^ punctuation.list_marker.step
+  ^ text.step
+      ^ constant.parameter
+            ^ text.step
+* Pay <amount> with the card ending "4242"
+      ^ constant.parameter
+              ^ text.step
+                                    ^ string.parameter
+                                         ^ string.parameter
+A comment line between two steps of a concept.
+^ comment
+* Check the receipt says "paid \"in full\" 🚀 → done"
+
+  ^ text.step
+                         ^ string.parameter
+                               ^ string.parameter
+                                         ^ string.parameter
+                                           ^ string.parameter
+                                             ^ string.parameter
+                                                   ^ string.parameter
+# A concept whose step has an inline table
+^ title.concept
+  ^ title.concept
+* Fill the basket with
+   |name   |count  |
+   |-------|-------|
+   |coffee |1      |
+   |tea    |2      |
+   ^ punctuation.table_border
+    ^ string.table_cell
+            ^ string.table_cell
+                   ^ punctuation.table_border
+
+A concept with an underlined heading and <parameter>
+====================================================
+^ title.concept
+
+* Use <parameter> in a step
+     |header one |header two |
+     |-----------|-----------|
+     |cell       |<parameter>|
+     ^ punctuation.table_border
+      ^ string.table_cell
+                  ^ constant.parameter
+                             ^ punctuation.table_border

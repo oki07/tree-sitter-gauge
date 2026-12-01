@@ -1,0 +1,314 @@
+================================================================================
+Concepts with steps, comments and an inline table
+================================================================================
+A comment before the first concept.
+
+# Order <item> and pay <amount>
+* Add <item> to the basket
+A comment between two steps.
+* Pay <amount> with the card ending "4242"
+
+# Fill the basket
+* Fill the basket with
+   |name   |count  |
+   |-------|-------|
+   |coffee |1      |
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (blank_line)
+  (concept
+    (concept_heading
+      (heading_text)
+      (dynamic_parameter)
+      (heading_text)
+      (dynamic_parameter))
+    (step
+      (step_marker)
+      (step_text)
+      (dynamic_parameter)
+      (step_text))
+    (comment)
+    (step
+      (step_marker)
+      (step_text)
+      (dynamic_parameter)
+      (step_text)
+      (static_parameter)))
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text)
+      (table
+        (table_header
+          (table_cell)
+          (table_cell))
+        (table_row
+          (table_separator)
+          (table_separator))
+        (table_row
+          (table_cell)
+          (table_cell))))))
+
+================================================================================
+Heading parameters, and a heading underlined with =
+================================================================================
+# Log in as <user> with "secret"
+* Log in
+
+A concept with an underlined heading and <parameter>
+====================================================
+* Use <parameter>
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text)
+      (dynamic_parameter)
+      (heading_text)
+      (static_parameter))
+    (step
+      (step_marker)
+      (step_text)))
+  (concept
+    (concept_heading
+      (heading_text)
+      (dynamic_parameter)
+      (underline))
+    (step
+      (step_marker)
+      (step_text)
+      (dynamic_parameter))))
+
+================================================================================
+A heading before the first step of a concept is skipped
+================================================================================
+# First
+A comment.
+# Second <x>
+Underlined
+==========
+* A step of the first concept
+# Third
+* A step of the third concept
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (comment)
+    (ignored_heading)
+    (ignored_heading
+      (underline))
+    (step
+      (step_marker)
+      (step_text)))
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text))))
+
+================================================================================
+A concept with no step at the end of the file
+================================================================================
+# First
+* A step
+# Last
+A comment.
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text)))
+  (concept
+    (concept_heading
+      (heading_text))
+    (comment)))
+
+================================================================================
+A table belongs to the step right above it
+================================================================================
+# Tables
+* A step, blank lines, then its table
+
+   |a|
+   |1|
+* A step, a scenario heading, then its table
+## Scenario heading
+   |a|
+## Scenario heading
+   |b|
+* A step, a comment, then a table of no step
+A comment.
+   |a|
+   |1|
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text)
+      (table
+        (table_header
+          (table_cell))
+        (table_row
+          (table_cell))))
+    (step
+      (step_marker)
+      (step_text)
+      (ignored_heading)
+      (table
+        (table_header
+          (table_cell))
+        (ignored_heading)
+        (table_header
+          (table_cell))))
+    (step
+      (step_marker)
+      (step_text))
+    (comment)
+    (ignored_table
+      (ignored_table_header
+        (table_cell))
+      (ignored_table_row
+        (table_cell)))))
+
+================================================================================
+Tags, table: and teardown lines are comments, a scenario heading is ignored
+================================================================================
+tags: one, two
+# Concept
+## Scenario heading
+* A step
+tags: three
+table: data.csv
+___
+* Another step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (concept
+    (concept_heading
+      (heading_text))
+    (ignored_heading)
+    (step
+      (step_marker)
+      (step_text))
+    (comment)
+    (comment)
+    (comment)
+    (step
+      (step_marker)
+      (step_text))))
+
+================================================================================
+Steps and tables before the first heading are ignored
+================================================================================
+* A step before any concept
+   |a|
+   |1|
+## Scenario heading
+# Concept
+   |b|
+* A step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ignored_step
+    (step_marker)
+    (step_text))
+  (ignored_table
+    (ignored_table_header
+      (table_cell))
+    (ignored_table_row
+      (table_cell)))
+  (ignored_heading)
+  (concept
+    (concept_heading
+      (heading_text))
+    (ignored_table
+      (ignored_table_header
+        (table_cell)))
+    (step
+      (step_marker)
+      (step_text))))
+
+================================================================================
+Rows after a heading, under the table above it, belong to no table
+================================================================================
+# First
+* A step
+   |a|
+   |1|
+# Second
+   |2|
+* A step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text)
+      (table
+        (table_header
+          (table_cell))
+        (table_row
+          (table_cell)))))
+  (concept
+    (concept_heading
+      (heading_text))
+    (ignored_table_row
+      (table_cell))
+    (step
+      (step_marker)
+      (step_text))))
+
+================================================================================
+A step with a multi-line parameter
+================================================================================
+# Concept
+* A step with
+"""
+Some text
+"""
+   |a|
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text)
+      (docstring)
+      (table
+        (table_header
+          (table_cell))))))
