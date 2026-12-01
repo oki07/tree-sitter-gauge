@@ -1,0 +1,31 @@
+Lines Gauge drops in a concept file. Before the first concept heading, it
+drops a scenario heading and a table.
+## A scenario heading before the first concept
+^ title
+   ^ title
+   |a table before the first concept|
+   ^ comment.gauge
+    ^ comment.gauge
+
+# A concept
+# A concept heading before the first step of the concept above it
+^ title
+  ^ title
+A concept heading made of an underline, before the first step
+=============================================================
+^ title
+## A scenario heading
+^ title
+   ^ title
+* A step
+A comment line ends the step's hold on the table below.
+   |the header of a table that belongs to no step|
+   ^ comment.gauge
+    ^ comment.gauge
+* A step
+A comment line ends the step's hold on the table below.
+   |header|
+   |row   |
+   ^ comment.gauge
+    ^ comment.gauge
+           ^ comment.gauge

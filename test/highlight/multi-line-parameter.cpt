@@ -1,0 +1,10 @@
+A check line inside a multi-line parameter would be part of its text, so
+the checks are on its closing line.
+# A concept whose step has a multi-line parameter
+* A step with
+"""
+The text of the parameter,
+over two lines
+"""
+^ string.parameter
+  ^ string.parameter
