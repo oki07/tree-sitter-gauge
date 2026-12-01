@@ -257,6 +257,8 @@ static int underline_follows(TSLexer *lexer, Line line, bool after_step, bool va
   int kind = 0;
   uint16_t count = 0, blanks = 0;
   for (;;) {
+    /* The count is kept in the scanner's state; a longer run is cut. */
+    if (count + blanks >= UINT16_MAX - 1) break;
     if (line.length == 0 && after_step && kind == 0) {
       blanks++;
     } else if (line.all_equals || line.all_dashes) {
