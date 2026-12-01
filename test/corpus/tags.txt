@@ -1,0 +1,80 @@
+================================================================================
+Tags of the specification and of a scenario
+================================================================================
+# Spec
+tags: a, b
+## Scenario
+Tags :c
+* step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (tags)
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (tags)
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+A tags line ending in a comma takes the next line
+================================================================================
+# Spec
+tags: a,
+b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (tags)))
+
+================================================================================
+Tags after the first of their scope are ignored
+================================================================================
+tags: a
+# Spec
+tags: b
+## Scenario
+tags: c
+
+tags: d
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (tags)
+  (specification
+    (spec_heading
+      (heading_text))
+    (ignored_tags)
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (tags)
+      (blank_line)
+      (ignored_tags))))
+
+================================================================================
+External data table
+================================================================================
+# Spec
+table: data.csv
+Table : other.csv
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (external_table)
+    (external_table)))

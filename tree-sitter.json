@@ -5,7 +5,11 @@
       "camelcase": "Gauge",
       "scope": "source.gauge",
       "path": ".",
-      "file-types": ["spec", "cpt"]
+      "file-types": [
+        "spec",
+        "cpt"
+      ],
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {

@@ -1,7 +1,6 @@
 ================================================================================
-Headings, steps and text
+Headings, steps and comments
 ================================================================================
-
 # Specification Heading
 
 Some text about the specification.
@@ -14,27 +13,239 @@ Some text about the specification.
 --------------------------------------------------------------------------------
 
 (source_file
-  (spec_heading)
-  (text)
-  (scenario_heading)
-  (step)
-  (step))
+  (specification
+    (spec_heading
+      (heading_text))
+    (blank_line)
+    (comment)
+    (blank_line)
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (blank_line)
+      (step
+        (step_marker)
+        (step_text)
+        (static_parameter)
+        (step_text))
+      (step
+        (step_marker)
+        (step_text)
+        (static_parameter)
+        (step_text)
+        (static_parameter)
+        (step_text)))))
 
 ================================================================================
-Bare markers and indented lines
+Indented markers
 ================================================================================
-
-#
-##
-*
-   * indented
-text with # and * inside
+  # Spec
+   ## Scenario
+   * indented step
 
 --------------------------------------------------------------------------------
 
 (source_file
-  (spec_heading)
-  (scenario_heading)
-  (step)
-  (text)
-  (text))
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+Markers after other text are comments
+================================================================================
+# Spec
+A line with * and # and | after other text.
+### Three hashes
+**Bold**
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (comment)
+    (comment)
+    (comment)))
+
+================================================================================
+Underlined headings
+================================================================================
+Specification
+=============
+
+Scenario
+--------
+* step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text)
+      (underline))
+    (blank_line)
+    (scenario
+      (scenario_heading
+        (heading_text)
+        (underline))
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+An underline under a step is a comment
+================================================================================
+# Spec
+## Scenario
+* step
+-----
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text))
+      (comment))))
+
+================================================================================
+Blank lines after a step are skipped
+================================================================================
+# Spec
+## Scenario
+* step
+
+
+* other
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text))
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+Parameters
+================================================================================
+# Spec
+## Scenario
+* say "hello \"you\"" to <name> and <file:a.txt>
+* unterminated "quote
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (static_parameter)
+        (step_text)
+        (dynamic_parameter)
+        (step_text)
+        (dynamic_parameter))
+      (step
+        (step_marker)
+        (step_text)
+        (static_parameter)))))
+
+================================================================================
+Multi-line parameter
+================================================================================
+# Spec
+## Scenario
+* say
+"""
+# not a heading
+* not a step
+"""
+* next
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (docstring))
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+Teardown
+================================================================================
+# Spec
+## Scenario
+* step
+___
+* teardown step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)))
+    (teardown
+      (teardown_marker)
+      (step
+        (step_marker)
+        (step_text)))))
+
+================================================================================
+No newline at the end
+================================================================================
+# Spec
+* step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (step
+      (step_marker)
+      (step_text))))

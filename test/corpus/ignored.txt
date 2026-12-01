@@ -1,0 +1,47 @@
+================================================================================
+Lines Gauge ignores before the specification heading
+================================================================================
+A comment
+* step
+## Scenario
+# Spec
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (ignored_step
+    (step_marker)
+    (step_text))
+  (ignored_heading
+    (heading_text))
+  (specification
+    (spec_heading
+      (heading_text))))
+
+================================================================================
+A second specification heading
+================================================================================
+# Spec
+## Scenario
+* step
+# Again
+* step
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (ignored_heading
+          (heading_text)))
+      (step
+        (step_marker)
+        (step_text)))))

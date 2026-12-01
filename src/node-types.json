@@ -1,5 +1,245 @@
 [
   {
+    "type": "blank_line",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "table_cell",
+          "named": true
+        },
+        {
+          "type": "table_parameter",
+          "named": true
+        },
+        {
+          "type": "table_separator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "data_table",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "table_header",
+          "named": true
+        },
+        {
+          "type": "table_row",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "external_table",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "heading_text",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "ignored_heading",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "heading_text",
+          "named": true
+        },
+        {
+          "type": "underline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ignored_step",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "docstring",
+          "named": true
+        },
+        {
+          "type": "dynamic_parameter",
+          "named": true
+        },
+        {
+          "type": "static_parameter",
+          "named": true
+        },
+        {
+          "type": "step_marker",
+          "named": true
+        },
+        {
+          "type": "step_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ignored_table",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "ignored_table_header",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ignored_table_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "table_cell",
+          "named": true
+        },
+        {
+          "type": "table_parameter",
+          "named": true
+        },
+        {
+          "type": "table_separator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "ignored_tags",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "scenario",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "blank_line",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "data_table",
+          "named": true
+        },
+        {
+          "type": "external_table",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_table",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "scenario_heading",
+          "named": true
+        },
+        {
+          "type": "step",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "scenario_heading",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "heading_text",
+          "named": true
+        },
+        {
+          "type": "underline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "source_file",
     "named": true,
     "root": true,
@@ -9,7 +249,105 @@
       "required": false,
       "types": [
         {
-          "type": "scenario_heading",
+          "type": "blank_line",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "external_table",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_step",
+          "named": true
+        },
+        {
+          "type": "ignored_table",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "specification",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        },
+        {
+          "type": "teardown",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "spec_heading",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "heading_text",
+          "named": true
+        },
+        {
+          "type": "underline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "specification",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "blank_line",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "data_table",
+          "named": true
+        },
+        {
+          "type": "external_table",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_table",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "scenario",
           "named": true
         },
         {
@@ -21,26 +359,235 @@
           "named": true
         },
         {
-          "type": "text",
+          "type": "tags",
+          "named": true
+        },
+        {
+          "type": "teardown",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "scenario_heading",
-    "named": true
-  },
-  {
-    "type": "spec_heading",
-    "named": true
-  },
-  {
     "type": "step",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "docstring",
+          "named": true
+        },
+        {
+          "type": "dynamic_parameter",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "static_parameter",
+          "named": true
+        },
+        {
+          "type": "step_marker",
+          "named": true
+        },
+        {
+          "type": "step_text",
+          "named": true
+        },
+        {
+          "type": "table",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "table_header",
+          "named": true
+        },
+        {
+          "type": "table_row",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table_header",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "table_cell",
+          "named": true
+        },
+        {
+          "type": "table_parameter",
+          "named": true
+        },
+        {
+          "type": "table_separator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "table_row",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "table_cell",
+          "named": true
+        },
+        {
+          "type": "table_parameter",
+          "named": true
+        },
+        {
+          "type": "table_separator",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tags",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "teardown",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "blank_line",
+          "named": true
+        },
+        {
+          "type": "comment",
+          "named": true
+        },
+        {
+          "type": "external_table",
+          "named": true
+        },
+        {
+          "type": "ignored_heading",
+          "named": true
+        },
+        {
+          "type": "ignored_table",
+          "named": true
+        },
+        {
+          "type": "ignored_tags",
+          "named": true
+        },
+        {
+          "type": "step",
+          "named": true
+        },
+        {
+          "type": "tags",
+          "named": true
+        },
+        {
+          "type": "teardown_marker",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "teardown_marker",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "docstring",
     "named": true
   },
   {
-    "type": "text",
+    "type": "dynamic_parameter",
     "named": true
+  },
+  {
+    "type": "static_parameter",
+    "named": true
+  },
+  {
+    "type": "step_marker",
+    "named": true
+  },
+  {
+    "type": "step_text",
+    "named": true
+  },
+  {
+    "type": "table_cell",
+    "named": true
+  },
+  {
+    "type": "table_parameter",
+    "named": true
+  },
+  {
+    "type": "table_separator",
+    "named": true
+  },
+  {
+    "type": "underline",
+    "named": true
+  },
+  {
+    "type": "|",
+    "named": false
   }
 ]

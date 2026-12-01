@@ -1,0 +1,150 @@
+================================================================================
+A step with a table and a data table
+================================================================================
+# Spec
+|name|
+|----|
+|<x> |
+
+## Scenario
+* step
+   |a  |b   |
+   |---|----|
+   |1  |<b> |
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (data_table
+      (table_header
+        (table_cell))
+      (table_row
+        (table_separator))
+      (table_row
+        (table_parameter)))
+    (blank_line)
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (table
+          (table_header
+            (table_cell)
+            (table_cell))
+          (table_row
+            (table_separator)
+            (table_separator))
+          (table_row
+            (table_cell)
+            (table_parameter)))))))
+
+================================================================================
+A second data table is read as comments
+================================================================================
+# Spec
+|a|
+|1|
+
+|b|
+|2|
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (data_table
+      (table_header
+        (table_cell))
+      (table_row
+        (table_cell)))
+    (blank_line)
+    (ignored_table
+      (comment
+        (table_cell))
+      (comment
+        (table_cell)))))
+
+================================================================================
+A row with no table open is a comment
+================================================================================
+# Spec
+## Scenario
+* step
+|h|
+___
+|r|
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (table
+          (table_header
+            (table_cell)))))
+    (teardown
+      (teardown_marker)
+      (comment
+        (table_cell)))))
+
+================================================================================
+Tags between a step and its table
+================================================================================
+# Spec
+## Scenario
+* step
+tags: t
+|h|
+|1|
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (step
+        (step_marker)
+        (step_text)
+        (tags)
+        (table
+          (table_header
+            (table_cell))
+          (table_row
+            (table_cell)))))))
+
+================================================================================
+A table header before the specification
+================================================================================
+|h|
+|1|
+# Spec
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ignored_table
+    (ignored_table_header
+      (table_cell))
+    (comment
+      (table_cell)))
+  (specification
+    (spec_heading
+      (heading_text))))
