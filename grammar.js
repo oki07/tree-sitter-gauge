@@ -1,5 +1,6 @@
 /**
- * Gauge specification (.spec) and concept (.cpt) files.
+ * Gauge specification (.spec) files. Concept (.cpt) files have their own
+ * grammar in concept/, which extends this one.
  *
  * What a line is (heading, step, table row, tags, comment) is decided by the
  * external scanner (src/scanner.c), which follows Gauge's own lexer. This
