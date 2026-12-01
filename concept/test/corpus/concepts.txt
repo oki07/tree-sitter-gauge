@@ -312,3 +312,35 @@ Some text
       (table
         (table_header
           (table_cell))))))
+
+================================================================================
+A step commented out with // is a comment; the table under it belongs to no step
+================================================================================
+# Concept
+// * A step commented out
+* A step
+//* A step commented out without a space
+// * A step with a table, commented out
+   |name|
+   |----|
+   |one |
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (concept
+    (concept_heading
+      (heading_text))
+    (comment)
+    (step
+      (step_marker)
+      (step_text))
+    (comment)
+    (comment)
+    (ignored_table
+      (ignored_table_header
+        (table_cell))
+      (ignored_table_row
+        (table_separator))
+      (ignored_table_row
+        (table_cell)))))

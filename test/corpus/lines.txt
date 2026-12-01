@@ -249,3 +249,41 @@ No newline at the end
     (step
       (step_marker)
       (step_text))))
+
+================================================================================
+A step commented out with // is a comment; the table under it is a data table
+================================================================================
+# Spec
+## Scenario
+// * A step commented out
+* A step
+//* A step commented out without a space
+   // * An indented step commented out
+// * A step with a table, commented out
+   |name|
+   |----|
+   |one |
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (specification
+    (spec_heading
+      (heading_text))
+    (scenario
+      (scenario_heading
+        (heading_text))
+      (comment)
+      (step
+        (step_marker)
+        (step_text))
+      (comment)
+      (comment)
+      (comment)
+      (data_table
+        (table_header
+          (table_cell))
+        (table_row
+          (table_separator))
+        (table_row
+          (table_cell))))))
