@@ -1,0 +1,21 @@
+[package]
+name = "tree-sitter-gauge"
+version = "0.1.0"
+edition = "2021"
+description = "Gauge specification and concept grammars for tree-sitter"
+repository = "https://github.com/oki07/tree-sitter-gauge"
+publish = false
+build = "bindings/rust/build.rs"
+include = ["bindings/rust/*", "src/*", "concept/src/*"]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[dependencies]
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1"
+
+[dev-dependencies]
+tree-sitter = "0.25"

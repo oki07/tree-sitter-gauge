@@ -105,6 +105,11 @@ tree-sitter test                  # test/corpus, and test/highlight for both gra
 (cd concept && tree-sitter test)  # concept/test/corpus
 ```
 
+The grammars are also a Rust crate, `tree-sitter-gauge`
+(`bindings/rust/`), with `LANGUAGE` for specifications and
+`CONCEPT_LANGUAGE` for concepts; `cargo test` checks that both load. It
+builds the committed `src/` and `concept/src/`, so it needs no generator.
+
 `test/highlight` holds the highlight tests of both grammars: `tree-sitter
 test` picks the grammar by the file type, as `tree-sitter.json` says. A
 highlight test marks a capture with a comment line under the line it is
