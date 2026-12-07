@@ -24,6 +24,7 @@
   "metadata": {
     "version": "0.1.0",
     "description": "Gauge specification and concept files",
+    "license": "MIT",
     "links": {
       "repository": "https://github.com/oki07/tree-sitter-gauge"
     }

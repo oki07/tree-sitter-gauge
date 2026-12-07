@@ -116,3 +116,7 @@ highlight test marks a capture with a comment line under the line it is
 about. A comment line ends a table for Gauge, so the rows of a table that
 are not its last are checked in `test/highlight/table-rows.spec` and
 `table-rows.cpt`.
+
+## License
+
+MIT; see [LICENSE](LICENSE).
